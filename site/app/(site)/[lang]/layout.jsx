@@ -11,6 +11,9 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={l} dir={l === "ar" ? "rtl" : "ltr"} className={tajawal.variable}>
       <body>
+        <head>
+        <link rel="icon" type="image/x-icon" href="/AN.ico">
+        </head>
         <noscript><style>{".rv,.cls>*,.srv>*,.proc>*{opacity:1!important;transform:none!important}"}</style></noscript>
         {children}
       </body>
