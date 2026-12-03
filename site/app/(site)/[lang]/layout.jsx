@@ -1,4 +1,5 @@
 import { Tajawal } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "../../globals.css";
 
 const tajawal = Tajawal({ subsets: ["arabic", "latin"], weight: ["400", "500", "700", "800", "900"], variable: "--font-tajawal", display: "swap" });
@@ -14,6 +15,7 @@ export default async function RootLayout({ children, params }) {
       <body>
         <noscript><style>{".rv,.cls>*,.srv>*,.proc>*{opacity:1!important;transform:none!important}"}</style></noscript>
         {children}
+        <Analytics />
       </body>
     </html>
   );
