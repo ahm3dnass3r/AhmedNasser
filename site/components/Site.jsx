@@ -99,32 +99,22 @@ export default function Site({ lang, clients, projects, stats }) {
 
         <section className="wrap stats rv">{stat.map(([k, l]) => <div key={k}><Count value={stats[k]} /><span>{t(l)}</span></div>)}<div><Count value="2" /><span>{t("st3")}</span></div></section>
 
-        <section className="sec" id="clients"><div className="wrap">
-          <div className="eyebrow rv">01 / {t("n_cl")}</div><h2 className="rv">{t("cl_h")}</h2><p className="lead rv">{t("cl_p")}</p>
-          <div className="cls rv">{clients.map((c, i) => (
-            <div className="cl spot" style={{ "--i": i }} key={c.id}>
-              <div className="lg"><img src={c.logo} alt={pick(c.nameAr, c.nameEn)} loading="lazy" /></div>
-              <div><b dir="auto">{pick(c.nameAr, c.nameEn)}</b><small>{pick(c.countryAr, c.countryEn)}</small></div>
-            </div>))}</div>
-        </div></section>
+        
 
         <section className="sec" id="about"><div className="wrap about">
-          <div className="rv"><div className="eyebrow">02 / {t("n_about")}</div><h2>{t("ab_h")}</h2><p>{t("ab_p1")}</p><p>{t("ab_p2")}</p><div className="tools">{TOOLS.map((x) => <span key={x}>{x}</span>)}</div></div>
+          <div className="rv"><div className="eyebrow">01 / {t("n_about")}</div><h2>{t("ab_h")}</h2><p>{t("ab_p1")}</p><p>{t("ab_p2")}</p><div className="tools">{TOOLS.map((x) => <span key={x}>{x}</span>)}</div></div>
           <ul className="creds rv">{["cr1", "cr2", "cr3", "cr4"].map((k) => <li className="spot" key={k}>{t(k)}</li>)}</ul>
         </div></section>
 
         <section className="sec" id="services"><div className="wrap">
-          <div className="eyebrow rv">03 / {t("n_srv")}</div><h2 className="rv">{t("sv_h")}</h2><p className="lead rv">{t("sv_p")}</p>
+          <div className="eyebrow rv">02 / {t("n_srv")}</div><h2 className="rv">{t("sv_h")}</h2><p className="lead rv">{t("sv_p")}</p>
           <div className="srv rv">{[1, 2, 3, 4].map((i) => <div className="spot" style={{ "--i": i - 1 }} key={i}><span className="ic">{IC[i - 1]}</span><h3>{t("s" + i)}</h3><p>{t("s" + i + "p")}</p></div>)}</div>
         </div></section>
 
-        <section className="sec" id="process"><div className="wrap">
-          <div className="eyebrow rv">04 / {t("n_pr")}</div><h2 className="rv">{t("pr_h")}</h2><p className="lead rv">{t("pr_p")}</p>
-          <div className="proc rv">{[1, 2, 3, 4].map((i) => <div className="spot" style={{ "--i": i - 1 }} key={i}><span className="node">{i}</span><h3>{t("p" + i)}</h3><p>{t("p" + i + "p")}</p></div>)}</div>
-        </div></section>
+       
 
         <section className="sec" id="work"><div className="wrap">
-          <div className="eyebrow rv">05 / {t("n_work")}</div><h2 className="rv">{t("wk_h")}</h2><p className="lead rv">{t("wk_p")}</p>
+          <div className="eyebrow rv">03 / {t("n_work")}</div><h2 className="rv">{t("wk_h")}</h2><p className="lead rv">{t("wk_p")}</p>
           <div className="seg" data-i={tab === "g" ? 0 : 1} role="tablist"><span className="th" />
             {[["g", "t_g", <svg key="g" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="8.5" cy="10" r="1.2" /><circle cx="12" cy="7.5" r="1.2" /><circle cx="15.5" cy="10" r="1.2" /><path d="M12 21c-2 0-2-2-1-3s0-2-2-2" /></svg>],
               ["w", "t_w", <svg key="w" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M10 13l-2 2 2 2M14 13l2 2-2 2" /></svg>]].map(([k, l, ic]) => (
@@ -141,6 +131,22 @@ export default function Site({ lang, clients, projects, stats }) {
           })}</div>
         </div></section>
 
+
+        <section className="sec" id="clients"><div className="wrap">
+          <div className="eyebrow rv">04 / {t("n_cl")}</div><h2 className="rv">{t("cl_h")}</h2><p className="lead rv">{t("cl_p")}</p>
+          <div className="cls rv">{clients.map((c, i) => (
+            <div className="cl spot" style={{ "--i": i }} key={c.id}>
+              <div className="lg"><img src={c.logo} alt={pick(c.nameAr, c.nameEn)} loading="lazy" /></div>
+              <div><b dir="auto">{pick(c.nameAr, c.nameEn)}</b><small>{pick(c.countryAr, c.countryEn)}</small></div>
+            </div>))}</div>
+        </div></section>
+        
+         <section className="sec" id="process"><div className="wrap">
+          <div className="eyebrow rv">05 / {t("n_pr")}</div><h2 className="rv">{t("pr_h")}</h2><p className="lead rv">{t("pr_p")}</p>
+          <div className="proc rv">{[1, 2, 3, 4].map((i) => <div className="spot" style={{ "--i": i - 1 }} key={i}><span className="node">{i}</span><h3>{t("p" + i)}</h3><p>{t("p" + i + "p")}</p></div>)}</div>
+        </div></section>
+
+        
         <section className="sec" id="faq"><div className="wrap">
           <div className="eyebrow rv">06 / {t("n_faq")}</div><h2 className="rv">{t("fq_h")}</h2>
           <div className="faq rv">{[1, 2, 3, 4].map((i) => <details key={i}><summary>{t("q" + i)}</summary><p>{t("a" + i)}</p></details>)}</div>
