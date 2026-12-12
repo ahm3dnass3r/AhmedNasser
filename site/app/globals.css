@@ -87,6 +87,7 @@ nav .btn{padding:8px 20px;white-space:nowrap}
 .chips button{font:inherit;font-size:15px;padding:6px 18px;border:1px solid var(--line);background:none;color:var(--paper);border-radius:99px;cursor:pointer;transition:.2s}
 .chips button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid[hidden]{display:none}
 .card{background:var(--card);text-decoration:none;display:block;overflow:hidden;border:1px solid var(--line);transition:border-color .3s}
 .card:hover{border-color:var(--sun)}
 .card:first-child{grid-column:span 2}.card:first-child .cover{aspect-ratio:16/8}
