@@ -29,10 +29,10 @@ export default function ProjectPage({ lang, slug, p }) {
       </nav></div></header>
       <main>
         <section className="sec pj"><div className="wrap">
+          {head}
           {(p.gallery || []).length > 0 ? (
-            <Gallery images={p.gallery} name={name} title={t("pj_frame")} rtl={lang === "ar"} prev={t("pj_prev")} next={t("pj_next")}>{head}</Gallery>
+            <Gallery images={p.gallery} name={name} title={t("pj_frame")} rtl={lang === "ar"} prev={t("pj_prev")} next={t("pj_next")} fallback={t("pj_img")} />
           ) : (<>
-            {head}
             {bid ? (
               <div className="frame">
                 <div className="frame-h">{t("pj_frame")}</div>
