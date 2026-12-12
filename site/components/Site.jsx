@@ -40,7 +40,8 @@ export default function Site({ lang, clients, projects, stats }) {
   const pick = (ar, en) => (lang === "ar" ? ar || en : en || ar);
   const listOf = (g) => projects.filter((p) => GROUPS[g].includes(p.cat) && (g !== tab || sub === "all" || p.cat === sub));
   const other = lang === "ar" ? "en" : "ar";
-
+  const cl = new Intl.ListFormat(lang, { style: "long", type: "conjunction" })
+    .format([...new Set(clients.map((c) => pick(c.countryAr, c.countryEn)).filter(Boolean))]);
   useEffect(() => {
     document.documentElement.classList.add("js");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
@@ -153,7 +154,7 @@ export default function Site({ lang, clients, projects, stats }) {
         
         <section className="sec" id="faq"><div className="wrap">
           <div className="eyebrow rv">06 / {t("n_faq")}</div><h2 className="rv">{t("fq_h")}</h2>
-          <div className="faq rv">{[1, 2, 3, 4].map((i) => <details key={i}><summary>{t("q" + i)}</summary><p>{t("a" + i)}</p></details>)}</div>
+          <div className="faq rv">{[1, 2, 3, 4].map((i) => <details key={i}><summary>{t("q" + i)}</summary><p>{t("a" + i).replace("{c}", cl)}</p></details>)}</div>
         </div></section>
 
         <section className="band" id="contact"><div className="wrap">
