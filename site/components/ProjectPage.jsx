@@ -2,6 +2,7 @@ import Link from "next/link";
 import { T } from "@/lib/i18n";
 import { CONTACT } from "@/lib/config";
 import { behanceId } from "@/lib/project";
+import Gallery from "@/components/Gallery";
 
 export default function ProjectPage({ lang, slug, p }) {
   const t = (k) => T[lang][k] ?? k;
@@ -9,6 +10,15 @@ export default function ProjectPage({ lang, slug, p }) {
   const other = lang === "ar" ? "en" : "ar";
   const name = pick(p.titleAr, p.titleEn), brief = pick(p.briefAr, p.briefEn), done = pick(p.doneAr, p.doneEn);
   const bid = p.source === "behance" ? behanceId(p.url) : null;
+  const head = (<>
+    <div className="eyebrow">{t("f_" + p.cat)}</div>
+    <h1 dir="auto">{name}</h1>
+    {p.url && <div className="pj-act"><a className="btn main" href={p.url} target="_blank" rel="noopener noreferrer">{t("btn_" + p.source)} ↗</a></div>}
+    {(brief || done) && <div className="pj-txt">
+      {brief && <div><h2>{t("pj_brief")}</h2><p dir="auto">{brief}</p></div>}
+      {done && <div><h2>{t("pj_done")}</h2><p dir="auto">{done}</p></div>}
+    </div>}
+  </>);
   return (
     <>
       <header><div className="wrap"><nav>
@@ -19,26 +29,19 @@ export default function ProjectPage({ lang, slug, p }) {
       </nav></div></header>
       <main>
         <section className="sec pj"><div className="wrap">
-          <div className="eyebrow">{t("f_" + p.cat)}</div>
-          <h1 dir="auto">{name}</h1>
-          {p.url && <div className="pj-act"><a className="btn main" href={p.url} target="_blank" rel="noopener noreferrer">{t("btn_" + p.source)} ↗</a></div>}
-          {(brief || done) && <div className="pj-txt">
-            {brief && <div><h2>{t("pj_brief")}</h2><p dir="auto">{brief}</p></div>}
-            {done && <div><h2>{t("pj_done")}</h2><p dir="auto">{done}</p></div>}
-          </div>}
           {(p.gallery || []).length > 0 ? (
-            <div className="frame">
-              <div className="frame-h">{t("pj_frame")}</div>
-              <div className="frame-imgs">{p.gallery.map((g, i) => <img key={g.src} src={g.src} alt={g.alt || `${name} - ${i + 1}`} {...(g.w && g.h ? { width: g.w, height: g.h } : {})} loading={i < 2 ? "eager" : "lazy"} />)}</div>
-            </div>
-          ) : bid ? (
-            <div className="frame">
-              <div className="frame-h">{t("pj_frame")}</div>
-              <iframe src={`https://www.behance.net/embed/project/${bid}?ilo0=1`} title={name} loading="lazy" allowFullScreen allow="clipboard-write" referrerPolicy="strict-origin-when-cross-origin" />
-            </div>
-          ) : p.cover ? (
-            <div className="frame"><img src={p.cover} alt={name} /></div>
-          ) : null}
+            <Gallery images={p.gallery} name={name} title={t("pj_frame")} rtl={lang === "ar"} prev={t("pj_prev")} next={t("pj_next")}>{head}</Gallery>
+          ) : (<>
+            {head}
+            {bid ? (
+              <div className="frame">
+                <div className="frame-h">{t("pj_frame")}</div>
+                <iframe src={`https://www.behance.net/embed/project/${bid}?ilo0=1`} title={name} loading="lazy" allowFullScreen allow="clipboard-write" referrerPolicy="strict-origin-when-cross-origin" />
+              </div>
+            ) : p.cover ? (
+              <div className="frame"><img src={p.cover} alt={name} /></div>
+            ) : null}
+          </>)}
           {p.msg && <div className="chat">
             <div className="chat-h"><span>{p.msgName || t("pj_client")}</span><small>{t("pj_msg")}</small></div>
             <div className="chat-b"><div className="bub" dir="auto">{p.msg}</div></div>

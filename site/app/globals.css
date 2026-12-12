@@ -196,6 +196,30 @@ nav>a>img{height:68px;width:auto;display:block}
 .chat-b{padding:18px 16px}
 .bub{background:#005c4b;color:#fff;padding:10px 14px;border-radius:12px;display:inline-block;max-width:90%;white-space:pre-line;line-height:1.7}
 .grid[hidden]{display:none}
-.frame-imgs{display:flex;flex-direction:column;gap:6px;background:var(--line)}
-.frame-imgs img{display:block;width:100%;height:auto}
 @media(max-width:760px){.pj-txt{grid-template-columns:1fr}.frame iframe{height:70vh;min-height:480px}}
+
+/* ===== عارض الصور (تصميم الخطوات) ===== */
+.pj-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:start;margin-bottom:40px}
+.pj-side{position:sticky;top:104px}
+.pj-side h1{font-size:clamp(30px,3.4vw,46px)}
+.pj-side .pj-act{margin-bottom:24px}
+.pj-side .pj-txt{grid-template-columns:1fr;margin-bottom:8px}
+.pj-split .frame{margin-bottom:0}
+.gcaps{margin-top:20px;display:flex;flex-direction:column}
+.gcaps button{background:none;border:0;border-inline-start:2px solid var(--line);color:var(--mute);text-align:start;padding:8px 14px;font:inherit;cursor:pointer;transition:color .2s,border-color .2s}
+.gcaps button:hover{color:var(--paper)}
+.gcaps button.on{border-inline-start-color:var(--sun);color:var(--paper)}
+.gv{position:relative;width:100%;max-height:78vh;background:var(--card);overflow:hidden;outline:none}
+.gv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+.gv img.on{opacity:1;transform:none;pointer-events:auto}
+.gbar{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.gbar button{width:42px;height:42px;background:none;color:var(--paper);border:1px solid var(--line);font:700 18px var(--mainFont);cursor:pointer;transition:.2s}
+.gbar button:hover{border-color:var(--sun);color:var(--sun)}
+.gprog{flex:1;height:3px;background:var(--line)}
+.gprog i{display:block;height:100%;background:var(--sun);transition:width .4s}
+.gct{color:var(--mute);font-size:14px;min-width:3.2em;text-align:center}
+.gthumbs{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.gthumbs button{width:64px;height:64px;padding:0;border:2px solid transparent;background:var(--card);cursor:pointer;overflow:hidden;transition:border-color .2s}
+.gthumbs button.on{border-color:var(--sun)}
+.gthumbs img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.pj-split{grid-template-columns:1fr;gap:24px}.pj-side{position:static}.gcaps{display:none}}
