@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Site from "@/components/Site";
 import { getData, computeStats } from "@/lib/store";
+import { CONTACT } from "@/lib/config";
 
 export const revalidate = 60;
 export function generateStaticParams() { return [{ lang: "ar" }, { lang: "en" }]; }
@@ -33,7 +34,7 @@ export default async function Page({ params }) {
   const { lang } = await params;
   if (!["ar", "en"].includes(lang)) notFound();
   const data = await getData();
-  const ld = { "@context": "https://schema.org", "@type": "Person", name: "Ahmed Nasser", alternateName: "أحمد ناصر", jobTitle: "Graphic Designer & Front-End Developer", nationality: "Egyptian", url: `${BASE}/${lang}`, image: `${BASE}/me.webp`, sameAs: ["https://www.behance.net/ahm3dnass3r", "https://github.com/ahm3dnass3r", "https://www.linkedin.com/in/ahm3dnass3r/"] };
+  const ld = { "@context": "https://schema.org", "@type": "Person", name: "Ahmed Nasser", alternateName: "أحمد ناصر", jobTitle: "Graphic Designer & Front-End Developer", nationality: "Egyptian", url: `${BASE}/${lang}`, image: `${BASE}/me.webp`, sameAs: ["https://www.behance.net/ahm3dnass3r", "https://github.com/ahm3dnass3r", "https://www.linkedin.com/in/ahm3dnass3r/",sameAs: CONTACT.social.map(([, u]) => u),] };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
