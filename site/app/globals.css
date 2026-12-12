@@ -196,8 +196,6 @@ nav>a>img{height:68px;width:auto;display:block}
 .chat-b{padding:18px 16px}
 .bub{background:#005c4b;color:#fff;padding:10px 14px;border-radius:12px;display:inline-block;max-width:90%;white-space:pre-line;line-height:1.7}
 .grid[hidden]{display:none}
-.gal{margin-bottom:40px}
-.gal h2{font-size:22px;font-weight:800;margin-bottom:16px}
-.gal-g{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.gal-g img{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card)}
-@media(max-width:760px){.gal-g{grid-template-columns:1fr}.pj-txt{grid-template-columns:1fr}.frame iframe{height:70vh;min-height:480px}}
+.frame-imgs{display:flex;flex-direction:column;gap:6px;background:var(--line)}
+.frame-imgs img{display:block;width:100%;height:auto}
+@media(max-width:760px){.pj-txt{grid-template-columns:1fr}.frame iframe{height:70vh;min-height:480px}}

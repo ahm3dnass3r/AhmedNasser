@@ -26,7 +26,12 @@ export default function ProjectPage({ lang, slug, p }) {
             {brief && <div><h2>{t("pj_brief")}</h2><p dir="auto">{brief}</p></div>}
             {done && <div><h2>{t("pj_done")}</h2><p dir="auto">{done}</p></div>}
           </div>}
-          {bid ? (
+          {(p.gallery || []).length > 0 ? (
+            <div className="frame">
+              <div className="frame-h">{t("pj_frame")}</div>
+              <div className="frame-imgs">{p.gallery.map((g, i) => <img key={g.src} src={g.src} alt={g.alt || `${name} - ${i + 1}`} {...(g.w && g.h ? { width: g.w, height: g.h } : {})} loading={i < 2 ? "eager" : "lazy"} />)}</div>
+            </div>
+          ) : bid ? (
             <div className="frame">
               <div className="frame-h">{t("pj_frame")}</div>
               <iframe src={`https://www.behance.net/embed/project/${bid}?ilo0=1`} title={name} loading="lazy" allowFullScreen allow="clipboard-write" referrerPolicy="strict-origin-when-cross-origin" />
@@ -34,10 +39,6 @@ export default function ProjectPage({ lang, slug, p }) {
           ) : p.cover ? (
             <div className="frame"><img src={p.cover} alt={name} /></div>
           ) : null}
-          {(p.gallery || []).length > 0 && <div className="gal">
-            <h2>{t("pj_gal")}</h2>
-            <div className="gal-g">{p.gallery.map((g, i) => <img key={g.src} src={g.src} alt={g.alt || `${name} - ${i + 1}`} {...(g.w && g.h ? { width: g.w, height: g.h } : {})} loading="lazy" />)}</div>
-          </div>}
           {p.msg && <div className="chat">
             <div className="chat-h"><span>{p.msgName || t("pj_client")}</span><small>{t("pj_msg")}</small></div>
             <div className="chat-b"><div className="bub" dir="auto">{p.msg}</div></div>
