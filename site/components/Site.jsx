@@ -38,7 +38,7 @@ export default function Site({ lang, clients, projects, stats }) {
   const [tab, setTab] = useState("g");
   const [sub, setSub] = useState("all");
   const pick = (ar, en) => (lang === "ar" ? ar || en : en || ar);
-  const list = projects.filter((p) => GROUPS[tab].includes(p.cat) && (sub === "all" || p.cat === sub));
+  const listOf = (g) => projects.filter((p) => GROUPS[g].includes(p.cat) && (g !== tab || sub === "all" || p.cat === sub));
   const other = lang === "ar" ? "en" : "ar";
 
   useEffect(() => {
@@ -121,15 +121,19 @@ export default function Site({ lang, clients, projects, stats }) {
               <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setSub("all"); }}>{ic}<span>{t(l)}</span></button>))}
           </div>
           <div className="chips">{["all", ...GROUPS[tab]].map((x) => <button key={tab + x} aria-pressed={x === sub} onClick={() => setSub(x)}>{t("f_" + x)}</button>)}</div>
-          <div className="grid">{list.map((p, i) => {
+          
+
+          {["g", "w"].map((g) => (
+      <div className="grid" key={g} hidden={g !== tab}>{listOf(g).map((p, i) => {
             const name = pick(p.titleAr, p.titleEn), href = p.url || "#";
             return (
-              <a key={tab + sub + p.id} className="card spot" style={{ "--i": i }} href={href} {...(p.url ? { target: "_blank", rel: "noopener noreferrer" } : { onClick: (e) => e.preventDefault() })}>
+              <a key={g + sub + p.id} className="card spot" style={{ "--i": i }} href={href} {...(p.url ? { target: "_blank", rel: "noopener noreferrer" } : { onClick: (e) => e.preventDefault() })}>
                 <div className="cw"><div className="cover" style={{ background: COLORS[i % 3] }}>{p.cover ? <img src={p.cover} alt={name} loading="lazy" /> : <span aria-hidden="true">{(name || "?")[0]}</span>}</div><span className="go" aria-hidden="true">↗</span></div>
                 <div className="t"><h3 dir="auto">{name}</h3><small><span>{t("f_" + p.cat)}</span><span className="src">{t("src_" + p.source)}</span></small></div>
               </a>);
-          })}</div>
-        </div></section>
+          })}</div>))}
+        </div>
+      </section>
 
 
         <section className="sec" id="clients"><div className="wrap">
