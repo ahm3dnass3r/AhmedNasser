@@ -4,7 +4,7 @@ export const SOURCES = ["behance", "live", "figma", "ext", "private"];
 export const COUNTRIES = [
   { ar: "مصر", en: "Egypt" }, { ar: "السعودية", en: "Saudi Arabia" }, { ar: "قطر", en: "Qatar" },
   { ar: "الإمارات", en: "UAE" }, { ar: "الكويت", en: "Kuwait" }, { ar: "البحرين", en: "Bahrain" },
-  { ar: "عُمان", en: "Oman" }, { ar: "الأردن", en: "Jordan" }, { ar: "ليبيا", en: "Libya" },
+  { ar: "عُمان", en: "Oman" }, { ar: "الأردن", en: "Jordan" }, { ar: "ليبيا", en: "Libya" }, { ar: "أمريكا", en: "USA" },
 ];
 export const CONTACT = {
   whatsapp: "https://wa.me/201021146635",
