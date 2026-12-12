@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { T } from "@/lib/i18n";
 import { GROUPS, CONTACT } from "@/lib/config";
+import { slugOf } from "@/lib/project";
 
 const IC = [
   <svg key="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.2 6.8h.01" /></svg>,
@@ -42,6 +43,7 @@ export default function Site({ lang, clients, projects, stats }) {
   const other = lang === "ar" ? "en" : "ar";
   const cl = new Intl.ListFormat(lang, { style: "long", type: "conjunction" })
     .format([...new Set(clients.map((c) => pick(c.countryAr, c.countryEn)).filter(Boolean))]);
+
   useEffect(() => {
     document.documentElement.classList.add("js");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
@@ -122,19 +124,19 @@ export default function Site({ lang, clients, projects, stats }) {
               <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setSub("all"); }}>{ic}<span>{t(l)}</span></button>))}
           </div>
           <div className="chips">{["all", ...GROUPS[tab]].map((x) => <button key={tab + x} aria-pressed={x === sub} onClick={() => setSub(x)}>{t("f_" + x)}</button>)}</div>
-          
-
           {["g", "w"].map((g) => (
-      <div className="grid" key={g} hidden={g !== tab}>{listOf(g).map((p, i) => {
-            const name = pick(p.titleAr, p.titleEn), href = p.url || "#";
-            return (
-              <a key={g + sub + p.id} className="card spot" style={{ "--i": i }} href={href} {...(p.url ? { target: "_blank", rel: "noopener noreferrer" } : { onClick: (e) => e.preventDefault() })}>
+            <div className="grid" key={g} hidden={g !== tab}>{listOf(g).map((p, i) => {
+              const name = pick(p.titleAr, p.titleEn), hasPage = p.url || p.briefAr || p.briefEn;
+              const inner = (<>
                 <div className="cw"><div className="cover" style={{ background: COLORS[i % 3] }}>{p.cover ? <img src={p.cover} alt={name} loading="lazy" /> : <span aria-hidden="true">{(name || "?")[0]}</span>}</div><span className="go" aria-hidden="true">↗</span></div>
                 <div className="t"><h3 dir="auto">{name}</h3><small><span>{t("f_" + p.cat)}</span><span className="src">{t("src_" + p.source)}</span></small></div>
-              </a>);
-          })}</div>))}
-        </div>
-      </section>
+              </>);
+              return hasPage
+                ? <Link key={g + sub + p.id} className="card spot" style={{ "--i": i }} href={`/${lang}/work/${slugOf(p, projects)}`}>{inner}</Link>
+                : <a key={g + sub + p.id} className="card spot" style={{ "--i": i }} href="#" onClick={(e) => e.preventDefault()}>{inner}</a>;
+            })}</div>
+          ))}
+        </div></section>
 
 
         <section className="sec" id="clients"><div className="wrap">

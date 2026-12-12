@@ -7,8 +7,8 @@ const Y = "#F9B50B";
 const css = `
 .ad{max-width:980px;margin:0 auto;padding:20px 16px 120px;font-size:16px}
 .ad h1{font-size:26px;margin:0}.ad h2{font-size:20px;margin:24px 0 10px}
-.ad input,.ad select{width:100%;background:#151515;color:#fff;border:1px solid #333;padding:9px 12px;font:inherit;border-radius:6px}
-.ad input:focus,.ad select:focus{outline:2px solid ${Y}}
+.ad input,.ad select,.ad textarea{width:100%;background:#151515;color:#fff;border:1px solid #333;padding:9px 12px;font:inherit;border-radius:6px}
+.ad input:focus,.ad select:focus,.ad textarea:focus{outline:2px solid ${Y}}
 .ad label{display:block;font-size:13px;color:#aaa;margin-bottom:4px}
 .ad button{font:inherit;cursor:pointer;border:1px solid #444;background:#1a1a1a;color:#fff;padding:8px 16px;border-radius:6px}
 .ad button:hover{border-color:${Y};color:${Y}}.ad .pri{background:${Y};color:#000;border-color:${Y};font-weight:700}.ad .pri:hover{background:#fff;color:#000}
@@ -58,6 +58,15 @@ async function convertLogo(file, mode) {
   c3.getContext("2d").drawImage(c2, 0, 0, c3.width, c3.height);
   return await new Promise((r) => c3.toBlob((b) => r(new File([b], "logo.png", { type: "image/png" })), "image/png"));
 }
+// بيصغّر الصورة (عرض أقصى 1600) ويحوّلها WebP عشان الرفع يبقى سريع والموقع خفيف
+async function compressImage(file) {
+  const bmp = await createImageBitmap(file);
+  const sc = Math.min(1, 1600 / bmp.width, 4000 / bmp.height), w = Math.round(bmp.width * sc), h = Math.round(bmp.height * sc);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.82));
+  return { file: new File([blob], "img.webp", { type: "image/webp" }), w, h };
+}
 async function upload(file, folder) {
   const f = new FormData(); f.append("file", file); f.append("folder", folder);
   const r = await fetch("/api/admin/upload", { method: "POST", body: f }); const j = await r.json();
@@ -88,6 +97,18 @@ export default function Admin() {
     try { const f = await convertLogo(file, modes[data.clients[i].id] || "white"); set("clients", i, { logo: await upload(f, "logos") }); setMsg("الشعار اتحدّث، متنساش تحفظ"); } catch (e) { setMsg(e.message); }
   };
   const pickCover = async (i, file) => { if (!file) return; setMsg("برفع الغلاف..."); try { set("projects", i, { cover: await upload(file, "covers") }); setMsg("الغلاف اتحدّث، متنساش تحفظ"); } catch (e) { setMsg(e.message); } };
+  const addGallery = async (i, files) => {
+    if (!files || !files.length) return; setMsg("برفع الصور... استنى لحد ما تخلص");
+    try {
+      const add = [];
+      for (const f of [...files]) { const { file, w, h } = await compressImage(f); add.push({ src: await upload(file, "gallery"), alt: "", w, h }); }
+      setData((d) => ({ ...d, projects: d.projects.map((x, j) => (j === i ? { ...x, gallery: [...(x.gallery || []), ...add].slice(0, 12) } : x)) }));
+      setMsg("الصور اتضافت، متنساش تحفظ");
+    } catch (e) { setMsg(e.message); }
+  };
+  const setGal = (i, j, patch) => set("projects", i, { gallery: data.projects[i].gallery.map((g, k) => (k === j ? { ...g, ...patch } : g)) });
+  const mvGal = (i, j, d) => set("projects", i, { gallery: move(data.projects[i].gallery, j, d) });
+  const delGal = (i, j) => set("projects", i, { gallery: data.projects[i].gallery.filter((_, k) => k !== j) });
   const fetchCover = async (i) => {
     setMsg("بحاول أسحب الغلاف...");
     const r = await fetch("/api/admin/fetch-cover", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: data.projects[i].url }) }); const j = await r.json();
@@ -151,8 +172,31 @@ export default function Admin() {
             </div>
             <div className="row"><div><label>اللينك (Behance أو الموقع الحي)</label><input dir="ltr" value={p.url} onChange={(e) => set("projects", i, { url: e.target.value })} placeholder="https://" /></div>
               {p.source === "behance" && <div className="s"><button onClick={() => fetchCover(i)}>اسحب الغلاف من اللينك</button></div>}</div>
+            <div className="row"><div><label>الرابط المختصر بالإنجليزي (اختياري، حروف إنجليزي وشرطات. لو فاضي بيتاخد من العنوان الإنجليزي)</label><input dir="ltr" value={p.slug || ""} onChange={(e) => set("projects", i, { slug: e.target.value })} placeholder="sercodev-iii" /></div></div>
+            <p className="hint">صفحة المشروع بتظهر في جوجل لما تكتب وصف (بالعربي أو الإنجليزي) في الخانات اللي تحت. من غير وصف الصفحة بتتفتح بس مش بتتأرشف.</p>
+            <div className="row">
+              <div><label>العميل كان طالب إيه؟ (عربي)</label><textarea rows={4} value={p.briefAr || ""} onChange={(e) => set("projects", i, { briefAr: e.target.value })} /></div>
+              <div><label>العميل كان طالب إيه؟ (إنجليزي)</label><textarea dir="ltr" rows={4} value={p.briefEn || ""} onChange={(e) => set("projects", i, { briefEn: e.target.value })} /></div>
+            </div>
+            <div className="row">
+              <div><label>إيه اللي عملناه؟ (عربي)</label><textarea rows={4} value={p.doneAr || ""} onChange={(e) => set("projects", i, { doneAr: e.target.value })} /></div>
+              <div><label>إيه اللي عملناه؟ (إنجليزي)</label><textarea dir="ltr" rows={4} value={p.doneEn || ""} onChange={(e) => set("projects", i, { doneEn: e.target.value })} /></div>
+            </div>
+            <div className="row">
+              <div><label>رسالة العميل (بنفس لغتها الأصلية)</label><textarea rows={3} value={p.msg || ""} onChange={(e) => set("projects", i, { msg: e.target.value })} /></div>
+              <div><label>اسم صاحب الرسالة (واسم شركته لو حابب)</label><input value={p.msgName || ""} onChange={(e) => set("projects", i, { msgName: e.target.value })} /></div>
+            </div>
             <div className="row"><div className="prev cv">{p.cover ? <img src={p.cover} alt="" /> : <span className="hint">من غير غلاف</span>}</div>
               <div><label>رفع غلاف يدوي</label><input type="file" accept="image/*" onChange={(e) => pickCover(i, e.target.files[0])} />{p.cover && <button style={{ marginTop: 8 }} onClick={() => set("projects", i, { cover: "" })}>شيل الغلاف</button>}</div></div>
+            <div><label>معرض صور المشروع (لحد 12 صورة، بتتصغّر لوحدها). اكتب وصف قصير لكل صورة، ده اللي بيساعد جوجل يفهمها.</label>
+              <input type="file" accept="image/*" multiple onChange={(e) => { addGallery(i, e.target.files); e.target.value = ""; }} />
+              {(p.gallery || []).map((g, j) => (
+                <div className="row" key={g.src} style={{ marginTop: 10 }}>
+                  <div className="prev cv" style={{ flex: "0 0 140px" }}><img src={g.src} alt="" /></div>
+                  <div><input value={g.alt || ""} onChange={(e) => setGal(i, j, { alt: e.target.value })} placeholder="وصف الصورة (مثال: هوية بصرية لمطعم، بوستر منيو)" /></div>
+                  <div className="s row"><button className="s" onClick={() => mvGal(i, j, -1)} disabled={j === 0}>↑</button><button className="s" onClick={() => mvGal(i, j, 1)} disabled={j === (p.gallery || []).length - 1}>↓</button><button className="s danger" onClick={() => delGal(i, j)}>حذف</button></div>
+                </div>))}
+            </div>
             <Btns k="projects" i={i} n={data.projects.length} />
           </div>))}
         <button className="pri" onClick={() => setData((d) => ({ ...d, projects: [...d.projects, { id: uid(), titleAr: "", titleEn: "", cat: "social", source: "behance", url: "", cover: "" }] }))}>+ إضافة مشروع</button>
