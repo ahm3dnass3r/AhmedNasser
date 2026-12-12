@@ -15,7 +15,7 @@ const COLORS = ["#F9B50B", "#fff", "#d9d9d9"];
 
 function Count({ value }) {
   const m = String(value).match(/^(\d+)(.*)$/);
-  const [txt, setTxt] = useState(m ? "0" + m[2] : String(value));
+  const [txt, setTxt] = useState(String(value));
   const ref = useRef(null);
   useEffect(() => {
     if (!m) { setTxt(String(value)); return; }
